@@ -86,14 +86,14 @@ export async function initDatabase() {
 
 async function seedBikes() {
   const media = {
-    biz: '/manus-storage/public/async-images/BXGHJ5mG7hEGT7KrhxAr9H/image-2.webp',
-    r15: '/manus-storage/public/async-images/BXGHJ5mG7hEGT7KrhxAr9H/image-3.webp',
-    sahara: '/manus-storage/public/async-images/BXGHJ5mG7hEGT7KrhxAr9H/image-4.webp',
-    titan: '/manus-storage/public/async-images/BXGHJ5mG7hEGT7KrhxAr9H/image-5.webp',
-    pop: '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-1.webp',
-    cgfan: '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-2.webp',
-    bros: '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-3.webp',
-    fazer: '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-4.webp',
+    biz: '/assets/honda-biz.jpg',
+    r15: '/assets/yamaha-r15.jpg',
+    sahara: '/assets/honda-sahara.webp',
+    titan: '/assets/honda-titan.jpg',
+    pop: '/assets/honda-pop.png',
+    cgfan: '/assets/honda-cg-fan.jpg',
+    bros: '/assets/honda-bros.jpg',
+    fazer: '/assets/yamaha-fazer.jpg',
   }
   const seed = [
     ['honda-biz','Honda','Biz 125','Econômicas e urbanas',2026,125,'0 km','A confirmar',null,'', [media.biz], 1],
@@ -113,12 +113,16 @@ async function seedBikes() {
 
 async function syncDefaultPhotos() {
   const photos = {
-    'honda-pop-110': '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-1.webp',
-    'honda-cg-fan': '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-2.webp',
-    'honda-bros-160': '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-3.webp',
-    'yamaha-fazer-250': '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-4.webp',
+    'honda-biz': '/assets/honda-biz.jpg',
+    'honda-pop-110': '/assets/honda-pop.png',
+    'honda-cg-fan': '/assets/honda-cg-fan.jpg',
+    'yamaha-r15': '/assets/yamaha-r15.jpg',
+    'honda-bros-160': '/assets/honda-bros.jpg',
+    'honda-sahara-300': '/assets/honda-sahara.webp',
+    'honda-titan': '/assets/honda-titan.jpg',
+    'yamaha-fazer-250': '/assets/yamaha-fazer.jpg',
   }
-  for (const [id, photo] of Object.entries(photos)) await query('UPDATE bikes SET photos_json = ? WHERE id = ? AND (photos_json IS NULL OR photos_json LIKE ?)', [JSON.stringify([photo]), id, '%BXGHJ5mG7hEGT7KrhxAr9H%'])
+  for (const [id, photo] of Object.entries(photos)) await query('UPDATE bikes SET photos_json = ? WHERE id = ? AND (photos_json IS NULL OR photos_json LIKE ? OR photos_json LIKE ?)', [JSON.stringify([photo]), id, '%async-images%', '%/assets/%'])
 }
 
 export async function listBikes() {

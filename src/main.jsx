@@ -3,16 +3,15 @@ import { createRoot } from 'react-dom/client'
 import './styles.css'
 
 const MEDIA = {
-  hero: '/manus-storage/public/async-images/BXGHJ5mG7hEGT7KrhxAr9H/image-1.webp',
-  biz: '/manus-storage/public/async-images/BXGHJ5mG7hEGT7KrhxAr9H/image-2.webp',
-  r15: '/manus-storage/public/async-images/BXGHJ5mG7hEGT7KrhxAr9H/image-3.webp',
-  sahara: '/manus-storage/public/async-images/BXGHJ5mG7hEGT7KrhxAr9H/image-4.webp',
-  titan: '/manus-storage/public/async-images/BXGHJ5mG7hEGT7KrhxAr9H/image-5.webp',
-  pop: '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-1.webp',
-  cgfan: '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-2.webp',
-  bros: '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-3.webp',
-  fazer: '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-4.webp',
-  logo: '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-5.webp',
+  hero: '/assets/hero-showroom.jpg',
+  biz: '/assets/honda-biz.jpg',
+  r15: '/assets/yamaha-r15.jpg',
+  sahara: '/assets/honda-sahara.webp',
+  titan: '/assets/honda-titan.jpg',
+  pop: '/assets/honda-pop.png',
+  cgfan: '/assets/honda-cg-fan.jpg',
+  bros: '/assets/honda-bros.jpg',
+  fazer: '/assets/yamaha-fazer.jpg',
 }
 
 const categories = ['Econômicas e urbanas', 'Esportivas', 'Aventureiras e robustas', 'Street e versáteis', 'Seminovas']
@@ -66,7 +65,7 @@ function Header({ onSimulate }) {
   const [query, setQuery] = useState('')
   const submit = (e) => { e.preventDefault(); navigate(`/?busca=${encodeURIComponent(query)}#catalogo`); setMenu(false) }
   return <header className="site-header">
-    <a className="brand" href="/" onClick={(e) => { e.preventDefault(); navigate('/') }} aria-label="Samuel Motos início"><img className="brand-mark" src={MEDIA.logo} alt="Samuel Motos" /><span className="brand-name">SAMUEL<small>MOTOS</small></span></a>
+    <a className="brand" href="/" onClick={(e) => { e.preventDefault(); navigate('/') }} aria-label="Samuel Motos início"><span className="brand-mark brand-initials" aria-hidden="true">SM</span><span className="brand-name">SAMUEL<small>MOTOS</small></span></a>
     <form className="header-search" onSubmit={submit} role="search"><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Qual moto você procura?" aria-label="Qual moto você procura?" /><button className="btn" type="submit">Buscar</button></form>
     <button className="menu-button" onClick={() => setMenu(!menu)} aria-expanded={menu}>Menu</button>
     <nav className={menu ? 'main-nav open' : 'main-nav'}>
