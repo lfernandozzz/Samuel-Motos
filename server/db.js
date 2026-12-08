@@ -81,6 +81,7 @@ export async function initDatabase() {
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`)
   const [rows] = await query('SELECT COUNT(*) AS total FROM bikes')
   if (Number(rows[0]?.total || 0) === 0) await seedBikes()
+  await syncDefaultPhotos()
 }
 
 async function seedBikes() {
@@ -89,21 +90,35 @@ async function seedBikes() {
     r15: '/manus-storage/public/async-images/BXGHJ5mG7hEGT7KrhxAr9H/image-3.webp',
     sahara: '/manus-storage/public/async-images/BXGHJ5mG7hEGT7KrhxAr9H/image-4.webp',
     titan: '/manus-storage/public/async-images/BXGHJ5mG7hEGT7KrhxAr9H/image-5.webp',
+    pop: '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-1.webp',
+    cgfan: '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-2.webp',
+    bros: '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-3.webp',
+    fazer: '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-4.webp',
   }
   const seed = [
     ['honda-biz','Honda','Biz 125','Econômicas e urbanas',2026,125,'0 km','A confirmar',null,'', [media.biz], 1],
-    ['honda-pop-110','Honda','Pop 110i','Econômicas e urbanas',2026,110,'0 km','A confirmar',null,'', [media.biz], 0],
-    ['honda-cg-fan','Honda','CG 160 Fan','Street e versáteis',2026,160,'0 km','A confirmar',null,'', [media.titan], 1],
+    ['honda-pop-110','Honda','Pop 110i','Econômicas e urbanas',2026,110,'0 km','A confirmar',null,'', [media.pop], 0],
+    ['honda-cg-fan','Honda','CG 160 Fan','Street e versáteis',2026,160,'0 km','A confirmar',null,'', [media.cgfan], 1],
     ['yamaha-r15','Yamaha','R15','Esportivas',2025,155,'0 km','A confirmar',null,'', [media.r15], 1],
-    ['honda-bros-160','Honda','Bros 160','Aventureiras e robustas',2025,160,'0 km','A confirmar',null,'', [media.sahara], 1],
+    ['honda-bros-160','Honda','Bros 160','Aventureiras e robustas',2025,160,'0 km','A confirmar',null,'', [media.bros], 1],
     ['honda-sahara-300','Honda','Sahara 300 Adventure','Aventureiras e robustas',2025,300,'0 km','A confirmar',null,'', [media.sahara], 1],
     ['honda-titan','Honda','Titan','Street e versáteis',2025,160,'Seminova','A confirmar',null,'', [media.titan], 0],
-    ['yamaha-fazer-250','Yamaha','Fazer 250','Street e versáteis',2025,250,'Seminova','A confirmar',null,'', [media.titan], 1],
+    ['yamaha-fazer-250','Yamaha','Fazer 250','Street e versáteis',2025,250,'Seminova','A confirmar',null,'', [media.fazer], 1],
   ]
   for (const [id, brand, model, category, year, cc, condition, status, price, description, photos, featured] of seed) {
     await query(`INSERT INTO bikes (id,brand,model,category,year,cc,\`condition\`,status,price,description,photos_json,featured)
       VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`, [id,brand,model,category,year,cc,condition,status,price,description,JSON.stringify(photos),featured])
   }
+}
+
+async function syncDefaultPhotos() {
+  const photos = {
+    'honda-pop-110': '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-1.webp',
+    'honda-cg-fan': '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-2.webp',
+    'honda-bros-160': '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-3.webp',
+    'yamaha-fazer-250': '/manus-storage/public/async-images/Lp7RQXCNeCIJbgUvfpD3Fs/image-4.webp',
+  }
+  for (const [id, photo] of Object.entries(photos)) await query('UPDATE bikes SET photos_json = ? WHERE id = ? AND (photos_json IS NULL OR photos_json LIKE ?)', [JSON.stringify([photo]), id, '%BXGHJ5mG7hEGT7KrhxAr9H%'])
 }
 
 export async function listBikes() {
