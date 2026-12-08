@@ -12,6 +12,7 @@ const MEDIA = {
   cgfan: '/assets/honda-cg-fan.jpg',
   bros: '/assets/honda-bros.jpg',
   fazer: '/assets/yamaha-fazer.jpg',
+  logo: '/assets/logo.jpeg',
 }
 
 const categories = ['Econômicas e urbanas', 'Esportivas', 'Aventureiras e robustas', 'Street e versáteis', 'Seminovas']
@@ -65,7 +66,7 @@ function Header({ onSimulate }) {
   const [query, setQuery] = useState('')
   const submit = (e) => { e.preventDefault(); navigate(`/?busca=${encodeURIComponent(query)}#catalogo`); setMenu(false) }
   return <header className="site-header">
-    <a className="brand" href="/" onClick={(e) => { e.preventDefault(); navigate('/') }} aria-label="Samuel Motos início"><span className="brand-mark brand-initials" aria-hidden="true">SM</span><span className="brand-name">SAMUEL<small>MOTOS</small></span></a>
+    <a className="brand" href="/" onClick={(e) => { e.preventDefault(); navigate('/') }} aria-label="Samuel Motos início"><img className="brand-mark" src={MEDIA.logo} alt="Samuel Motos" /><span className="brand-name">SAMUEL<small>MOTOS</small></span></a>
     <form className="header-search" onSubmit={submit} role="search"><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Qual moto você procura?" aria-label="Qual moto você procura?" /><button className="btn" type="submit">Buscar</button></form>
     <button className="menu-button" onClick={() => setMenu(!menu)} aria-expanded={menu}>Menu</button>
     <nav className={menu ? 'main-nav open' : 'main-nav'}>
