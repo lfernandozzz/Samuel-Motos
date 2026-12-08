@@ -86,14 +86,14 @@ export async function initDatabase() {
 
 async function seedBikes() {
   const media = {
-    biz: '/assets/honda-biz.jpg',
-    r15: '/assets/yamaha-r15.jpg',
-    sahara: '/assets/honda-sahara.webp',
-    titan: '/assets/honda-titan.jpg',
-    pop: '/assets/honda-pop.webp',
-    cgfan: '/assets/honda-cg-fan.jpg',
-    bros: '/assets/honda-bros.jpg',
-    fazer: '/assets/yamaha-fazer.jpg',
+    biz: '/assets/honda-biz.webp',
+    r15: '/assets/yamaha-r15.webp',
+    sahara: '/assets/honda-sahara-300.webp',
+    titan: '/assets/honda-titan.webp',
+    pop: '/assets/honda-pop-110.webp',
+    cgfan: '/assets/honda-cg-fan.webp',
+    bros: '/assets/honda-bros-160.webp',
+    fazer: '/assets/yamaha-fazer-250.webp',
   }
   const seed = [
     ['honda-biz','Honda','Biz 125','Econômicas e urbanas',2026,125,'0 km','A confirmar',null,'', [media.biz], 1],
@@ -113,14 +113,14 @@ async function seedBikes() {
 
 async function syncDefaultPhotos() {
   const photos = {
-    'honda-biz': '/assets/honda-biz.jpg',
-    'honda-pop-110': '/assets/honda-pop.webp',
-    'honda-cg-fan': '/assets/honda-cg-fan.jpg',
-    'yamaha-r15': '/assets/yamaha-r15.jpg',
-    'honda-bros-160': '/assets/honda-bros.jpg',
-    'honda-sahara-300': '/assets/honda-sahara.webp',
-    'honda-titan': '/assets/honda-titan.jpg',
-    'yamaha-fazer-250': '/assets/yamaha-fazer.jpg',
+    'honda-biz': '/assets/honda-biz.webp',
+    'honda-pop-110': '/assets/honda-pop-110.webp',
+    'honda-cg-fan': '/assets/honda-cg-fan.webp',
+    'yamaha-r15': '/assets/yamaha-r15.webp',
+    'honda-bros-160': '/assets/honda-bros-160.webp',
+    'honda-sahara-300': '/assets/honda-sahara-300.webp',
+    'honda-titan': '/assets/honda-titan.webp',
+    'yamaha-fazer-250': '/assets/yamaha-fazer-250.webp',
   }
   for (const [id, photo] of Object.entries(photos)) await query('UPDATE bikes SET photos_json = ? WHERE id = ? AND (photos_json IS NULL OR photos_json LIKE ? OR photos_json LIKE ?)', [JSON.stringify([photo]), id, '%async-images%', '%/assets/%'])
 }

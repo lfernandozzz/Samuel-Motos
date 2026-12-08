@@ -4,14 +4,14 @@ import './styles.css'
 
 const MEDIA = {
   hero: '/assets/hero-showroom.jpg',
-  biz: '/assets/honda-biz.jpg',
-  r15: '/assets/yamaha-r15.jpg',
-  sahara: '/assets/honda-sahara.webp',
-  titan: '/assets/honda-titan.jpg',
-  pop: '/assets/honda-pop.webp',
-  cgfan: '/assets/honda-cg-fan.jpg',
-  bros: '/assets/honda-bros.jpg',
-  fazer: '/assets/yamaha-fazer.jpg',
+  biz: '/assets/honda-biz.webp',
+  r15: '/assets/yamaha-r15.webp',
+  sahara: '/assets/honda-sahara-300.webp',
+  titan: '/assets/honda-titan.webp',
+  pop: '/assets/honda-pop-110.webp',
+  cgfan: '/assets/honda-cg-fan.webp',
+  bros: '/assets/honda-bros-160.webp',
+  fazer: '/assets/yamaha-fazer-250.webp',
   logo: '/assets/logo.jpeg',
 }
 
