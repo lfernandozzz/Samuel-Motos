@@ -90,7 +90,7 @@ async function seedBikes() {
     r15: '/assets/yamaha-r15.jpg',
     sahara: '/assets/honda-sahara.webp',
     titan: '/assets/honda-titan.jpg',
-    pop: '/assets/honda-pop.png',
+    pop: '/assets/honda-pop.webp',
     cgfan: '/assets/honda-cg-fan.jpg',
     bros: '/assets/honda-bros.jpg',
     fazer: '/assets/yamaha-fazer.jpg',
@@ -114,7 +114,7 @@ async function seedBikes() {
 async function syncDefaultPhotos() {
   const photos = {
     'honda-biz': '/assets/honda-biz.jpg',
-    'honda-pop-110': '/assets/honda-pop.png',
+    'honda-pop-110': '/assets/honda-pop.webp',
     'honda-cg-fan': '/assets/honda-cg-fan.jpg',
     'yamaha-r15': '/assets/yamaha-r15.jpg',
     'honda-bros-160': '/assets/honda-bros.jpg',
