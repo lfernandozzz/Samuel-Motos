@@ -1,18 +1,23 @@
 {
   "name": "samuelmotos",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
+    "dev": "concurrently -k \"node server/index.js\" \"vite --host 0.0.0.0 --port 3000\"",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
-    "vite": "latest",
+    "concurrently": "latest",
+    "cookie": "^0.7.2",
+    "express": "latest",
+    "jose": "latest",
+    "mysql2": "latest",
     "react": "latest",
-    "react-dom": "latest"
+    "react-dom": "latest",
+    "vite": "latest"
   },
   "devDependencies": {}
 }
