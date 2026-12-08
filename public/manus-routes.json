@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"Samuel Motos"},{"path":"/sobre/","title":"Sobre | Samuel Motos"},{"path":"/contato/","title":"Contato | Samuel Motos"},{"path":"/admin/","title":"Área administrativa | Samuel Motos"},{"path":"/motos/:id/","title":"Detalhe da moto | Samuel Motos"}]}
