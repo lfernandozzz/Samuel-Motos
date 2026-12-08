@@ -21,7 +21,7 @@ app.put('/api/admin/bikes/:id', authenticate, requireAdmin, async (req, res) => 
 app.delete('/api/admin/bikes/:id', authenticate, requireAdmin, async (req, res) => { try { await db.deleteBike(req.params.id); res.status(204).end() } catch (error) { res.status(400).json({ error: error.message }) } })
 
 const dist = path.resolve(__dirname, '../dist')
-if (process.env.NODE_ENV === 'production') { app.use(express.static(dist)); app.get('*', (_req, res) => res.sendFile(path.join(dist, 'index.html'))) }
+if (process.env.NODE_ENV === 'production') { app.use(express.static(dist)); app.get('/{*splat}', (_req, res) => res.sendFile(path.join(dist, 'index.html'))) }
 
 const port = process.env.NODE_ENV === 'production' ? Number(process.env.PORT || 3000) : 3001
 db.initDatabase().then(() => app.listen(port, '0.0.0.0', () => console.log(`[server] listening on ${port}`))).catch((error) => { console.error('[database] startup failed', error); app.listen(port, '0.0.0.0', () => console.log(`[server] listening on ${port} without database`)) })
