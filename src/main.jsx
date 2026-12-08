@@ -150,6 +150,7 @@ function App() {
   const [sim, setSim] = useState(false); const [selectedBike, setSelectedBike] = useState(null)
   const [inventory, reloadInventory] = useInventory()
   const [auth, setAuth] = useState({ loading: true, user: null })
+  useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'auto' }) }, [route])
   const reloadAuth = () => fetch('/api/auth/me').then((response) => response.ok ? response.json() : { authenticated: false }).then((data) => setAuth({ loading: false, user: data.user || null })).catch(() => setAuth({ loading: false, user: null }))
   useEffect(() => { reloadAuth() }, [])
   useEffect(() => { const onPop = () => setRoute(window.location.pathname); window.addEventListener('popstate', onPop); const onOpen = () => { setSelectedBike(null); setSim(true) }; window.addEventListener('open-simulation', onOpen); return () => { window.removeEventListener('popstate', onPop); window.removeEventListener('open-simulation', onOpen) } }, [])
